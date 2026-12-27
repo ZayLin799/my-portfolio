@@ -89,6 +89,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keeps section headings clear of the fixed header. */
+  scroll-padding-top: 6rem;
 }
 
 body {
