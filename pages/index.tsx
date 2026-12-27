@@ -37,14 +37,16 @@ export default function Home({ yearsOfExperience }: HomeProps) {
         <meta name="twitter:card" content="summary_large_image" />
       </Head>
 
-      <main className="page-shell">
-        <Main yearsOfExperience={yearsOfExperience} />
-        <About yearsOfExperience={yearsOfExperience} />
-        <Skills />
-        <Experience />
-        <Projects />
+      <div className="page-shell">
+        <main>
+          <Main yearsOfExperience={yearsOfExperience} />
+          <About yearsOfExperience={yearsOfExperience} />
+          <Skills />
+          <Experience />
+          <Projects />
+        </main>
         <Contact />
-      </main>
+      </div>
     </>
   );
 }

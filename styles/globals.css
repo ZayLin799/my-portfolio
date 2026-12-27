@@ -148,9 +148,7 @@ p {
   margin: 0;
 }
 
-button,
-input,
-textarea {
+button {
   font: inherit;
 }
 
@@ -159,9 +157,7 @@ button {
 }
 
 a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
+button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -198,7 +194,6 @@ textarea:focus-visible {
 .hero-side,
 .about-grid,
 .experience-layout,
-.contact-layout,
 .case-study-body {
   display: grid;
   gap: 1.25rem;
@@ -391,7 +386,6 @@ textarea:focus-visible {
 .timeline-card,
 .credential-card,
 .contact-card,
-.contact-form-panel,
 .project-card,
 .sticky-panel,
 .case-study-main .surface-panel {
@@ -422,7 +416,6 @@ textarea:focus-visible {
 .detail-list,
 .credential-list,
 .contact-details,
-.contact-form,
 .case-study-main,
 .mobile-link-list {
   display: grid;
@@ -444,7 +437,6 @@ textarea:focus-visible {
 .snapshot-row span,
 .timeline-period,
 .credential-item span,
-.contact-form label span,
 .info-tile span {
   color: var(--muted);
   font-size: 0.72rem;
@@ -592,7 +584,6 @@ textarea:focus-visible {
 .timeline-card,
 .credential-card,
 .contact-card,
-.contact-form-panel,
 .case-study-main .surface-panel {
   display: grid;
   gap: 1rem;
@@ -602,7 +593,6 @@ textarea:focus-visible {
 .project-card,
 .credential-card,
 .contact-card,
-.contact-form-panel,
 .case-study-main .surface-panel {
   position: relative;
   overflow: hidden;
@@ -612,7 +602,6 @@ textarea:focus-visible {
 .project-card::before,
 .credential-card::before,
 .contact-card::before,
-.contact-form-panel::before,
 .case-study-main .surface-panel::before {
   content: "";
   position: absolute;
@@ -627,7 +616,6 @@ textarea:focus-visible {
 .project-card:hover::before,
 .credential-card:hover::before,
 .contact-card:hover::before,
-.contact-form-panel:hover::before,
 .case-study-main .surface-panel:hover::before {
   opacity: 1;
 }
@@ -830,59 +818,20 @@ textarea:focus-visible {
   border-top: 1px solid var(--border);
 }
 
-.contact-layout {
-  grid-template-columns: minmax(310px, 0.72fr) minmax(0, 1.28fr);
-  align-items: stretch;
+.contact-card {
+  grid-template-columns: minmax(0, 1.28fr) minmax(280px, 0.72fr);
+  gap: 1.5rem 3rem;
+  align-items: center;
 }
 
-.contact-form {
-  gap: 1.08rem;
-}
-
-.form-grid {
+.contact-intro {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+  justify-items: start;
 }
 
-.contact-form label {
-  display: grid;
-  gap: 0.42rem;
-}
-
-.contact-form input,
-.contact-form textarea {
-  width: 100%;
-  padding: 0.92rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  outline: none;
-  background: var(--surface);
-  color: var(--ink);
-  transition: border-color 150ms ease, box-shadow 150ms ease;
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--focus-ring);
-}
-
-.full-width-button {
-  width: 100%;
-}
-
-/* Hidden from people and screen readers, still visible to naive bots. */
-.form-honeypot {
-  position: absolute;
-  left: -10000px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-.contact-details {
-  margin-top: 0.35rem;
+.contact-intro .eyebrow {
+  margin-bottom: 0;
 }
 
 .contact-row {
@@ -890,30 +839,25 @@ textarea:focus-visible {
   color: var(--muted);
 }
 
+.contact-row span {
+  overflow-wrap: anywhere;
+}
+
 .contact-row svg {
+  flex: 0 0 auto;
   color: var(--accent);
+}
+
+.contact-row:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .contact-social-links {
   margin-top: 1rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
-}
-
-.toast-message {
-  padding: 0.8rem 0.9rem;
-  border-radius: var(--radius-md);
-  font-size: 0.95rem;
-}
-
-.toast-success {
-  background: var(--success-bg);
-  color: var(--success-ink);
-}
-
-.toast-error {
-  background: var(--error-bg);
-  color: var(--error-ink);
 }
 
 .back-to-top,
@@ -1200,7 +1144,7 @@ textarea:focus-visible {
   .hero-section,
   .about-grid,
   .experience-layout,
-  .contact-layout,
+  .contact-card,
   .case-study-hero,
   .case-study-body {
     grid-template-columns: 1fr;
@@ -1278,10 +1222,6 @@ textarea:focus-visible {
   .timeline-company {
     margin-top: 0.25rem;
     text-align: left;
-  }
-
-  .form-grid {
-    grid-template-columns: 1fr;
   }
 
   .tabs-container {
@@ -1400,7 +1340,6 @@ textarea:focus-visible {
   .timeline-card,
   .credential-card,
   .contact-card,
-  .contact-form-panel,
   .project-card,
   .sticky-panel,
   .case-study-main .surface-panel {
@@ -1455,7 +1394,6 @@ textarea:focus-visible {
     gap: 0.8rem;
   }
 
-  .form-grid,
   .case-study-meta-grid {
     grid-template-columns: 1fr;
   }
@@ -1485,7 +1423,6 @@ textarea:focus-visible {
   .timeline-card,
   .credential-card,
   .contact-card,
-  .contact-form-panel,
   .project-card,
   .sticky-panel,
   .case-study-main .surface-panel {

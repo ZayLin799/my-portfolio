@@ -1,6 +1,6 @@
 # Zay Lin Htet: Portfolio
 
-Personal portfolio site at [zaylinhtet.online](https://www.zaylinhtet.online/), built with Next.js (Pages Router), React, TypeScript and Tailwind CSS. The contact form stores messages in Firebase Firestore.
+Personal portfolio site at [zaylinhtet.online](https://www.zaylinhtet.online/), built with Next.js (Pages Router), React, TypeScript and Tailwind CSS.
 
 ## Getting started
 
@@ -8,7 +8,6 @@ Requires Node.js 22.
 
 ```bash
 npm ci
-cp .env.example .env.local   # then fill in the Firebase web config
 npm run dev
 ```
 
@@ -36,16 +35,13 @@ Other scripts:
 
 The page, the projects grid and the sitemap pick it up automatically.
 
-## Contact form security
+## Firestore rules
 
-- `firestore.rules` only allows creating well-formed `messages` documents. Nothing is readable from the browser. Deploy the rules with:
+The site no longer uses Firebase. `firestore.rules` denies all browser access to the old contact-form database. Deploy it once to close the public write access the form needed:
 
-  ```bash
-  npx firebase-tools deploy --only firestore:rules --project <your-project-id>
-  ```
-
-- A hidden honeypot field drops simple bot submissions.
-- Optional App Check: set `NEXT_PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY`, register the key under Firebase console > App Check, then turn on enforcement for Firestore.
+```bash
+npx firebase-tools deploy --only firestore:rules --project <your-project-id>
+```
 
 ## CI
 
