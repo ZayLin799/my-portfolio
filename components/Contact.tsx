@@ -31,13 +31,18 @@ const Contact = () => (
             <AiOutlineMail size={18} />
             <span>{personalProfile.email}</span>
           </a>
-          <a
-            href={`tel:${personalProfile.phone.replace(/\s/g, "")}`}
-            className="contact-row"
-          >
-            <AiOutlinePhone size={18} />
-            <span>{personalProfile.phone}</span>
-          </a>
+          {personalProfile.phones.map(({ country, number }) => (
+            <a
+              key={number}
+              href={`tel:${number.replace(/\s/g, "")}`}
+              className="contact-row"
+            >
+              <AiOutlinePhone size={18} />
+              <span>
+                {number} ({country})
+              </span>
+            </a>
+          ))}
         </div>
 
         <div className="contact-links contact-social-links">

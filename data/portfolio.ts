@@ -56,7 +56,10 @@ export const personalProfile = {
   name: "Zay Lin Htet",
   title: "Senior Full-Stack Software Engineer",
   email: "zaylin13.dev@gmail.com",
-  phone: "+95 9795927748",
+  phones: [
+    { country: "Myanmar", number: "+95 9795927748" },
+    { country: "Thailand", number: "+66 889131528" },
+  ],
   location: "Yangon, Myanmar",
   nationality: "Myanmar",
   website: "https://www.zaylinhtet.online/",
